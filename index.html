@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WFH nmanook — ระบบลงเวลาทำงานและใบลาอัจฉริยะ</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Noto Sans Thai', 'Inter', sans-serif; }
+    .tab-active {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+    .tab-inactive { color: #475569; }
+    .tab-inactive:hover { background-color: #f1f5f9; }
+    .hero-bg {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(251, 146, 60, 0.28), transparent 40%),
+        radial-gradient(circle at 88% 12%, rgba(45, 212, 191, 0.30), transparent 38%),
+        radial-gradient(circle at 75% 85%, rgba(167, 139, 250, 0.35), transparent 42%),
+        linear-gradient(135deg, #1e1b4b 0%, #312e81 48%, #0f766e 100%);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+  <!-- Toast notification -->
+  <div id="toast" class="fixed top-4 right-4 z-50 hidden max-w-sm rounded-2xl bg-slate-900 text-white px-4 py-3 shadow-xl text-sm transition-all"></div>
+
+  <!-- ==================== MODERN LANDING PAGE ==================== -->
+  <div id="landing-page" class="min-h-screen flex flex-col">
+    <!-- Hero Section -->
+    <div class="hero-bg text-white relative overflow-hidden">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-16 sm:pb-20">
+        <!-- Top Nav -->
+        <div class="flex items-center justify-between gap-4 mb-12">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 via-orange-500 to-pink-500 text-white flex items-center justify-center font-extrabold text-xl shadow-lg">W</div>
+            <div>
+              <div class="font-extrabold text-lg tracking-tight leading-none" id="landing-brand">WFH nmanook</div>
+              <div class="text-xs text-indigo-200 mt-0.5">School Attendance &amp; Leave Suite</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" data-enter-role="teacher" class="enter-app-btn px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs sm:text-sm font-semibold backdrop-blur transition">
+              ทดลองใช้งาน
+            </button>
+          </div>
+        </div>
+
+        <!-- Hero Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/20 text-xs font-semibold text-amber-200">
+              ✨ เวอร์ชัน 2 • ดีไซน์ใหม่สีสันทันสมัย พร้อมเชื่อม React + Express + MySQL
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight">
+              ลงเวลา <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-pink-300 to-teal-300">Work From Home</span><br />
+              ง่าย สนุก ครบจบในที่เดียว
+            </h1>
+            <p class="text-indigo-100 text-sm sm:text-base max-w-xl leading-relaxed">
+              ระบบลงเวลาเข้า–ออกสำหรับโรงเรียนและองค์กร รองรับโหมดในสถานที่ / ที่บ้าน / นอกสถานที่ ตรวจ Selfie + GPS + Wi-Fi IP โรงเรียน กฎเวลามาสาย ปฏิทินวันหยุด และระบบใบลาออนไลน์ที่ซิงก์กับแดชบอร์ดหัวหน้าฝ่ายทันที
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <button type="button" data-enter-role="teacher" class="enter-app-btn px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-bold text-sm shadow-xl shadow-orange-500/25 transition">
+                🚀 เริ่มทดลองใช้งาน (ครู/บุคลากร)
+              </button>
+              <button type="button" data-enter-role="admin" class="enter-app-btn px-5 py-3.5 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold text-sm backdrop-blur transition">
+                ⚙️ ดูหน้าผู้ดูแลระบบ
+              </button>
+            </div>
+            <div class="flex flex-wrap gap-x-6 gap-y-2 text-xs text-indigo-100/90 pt-2">
+              <span>✓ Selfie + GPS + Wi-Fi IP</span>
+              <span>✓ ปฏิทินวันหยุดในหน้าแรก</span>
+              <span>✓ อนุมัติใบลาแบบเรียลไทม์</span>
+            </div>
+          </div>
+
+          <!-- Glass Preview Card -->
+          <div class="lg:col-span-5">
+            <div class="glass-card rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-teal-200 uppercase tracking-wider">Live Clock Preview</span>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-400/20 text-emerald-200 text-xs font-semibold">● พร้อมใช้งาน</span>
+              </div>
+              <div class="text-4xl font-extrabold tabular-nums tracking-tight" id="landing-clock">--:--:--</div>
+              <p class="text-xs text-indigo-200" id="landing-date">-</p>
+              <div class="grid grid-cols-3 gap-2 pt-2">
+                <div class="rounded-2xl bg-white/10 p-3 text-center">
+                  <div class="text-xl mb-1">🏫</div>
+                  <div class="text-xs font-semibold">ในสถานที่</div>
+                </div>
+                <div class="rounded-2xl bg-gradient-to-br from-teal-400/40 to-indigo-400/40 border border-teal-300/50 p-3 text-center">
+                  <div class="text-xl mb-1">🏠</div>
+                  <div class="text-xs font-semibold">ที่บ้าน WFH</div>
+                </div>
+                <div class="rounded-2xl bg-white/10 p-3 text-center">
+                  <div class="text-xl mb-1">📍</div>
+                  <div class="text-xs font-semibold">นอกสถานที่</div>
+                </div>
+              </div>
+              <div class="rounded-2xl bg-slate-950/30 p-3.5 flex items-center justify-between text-xs">
+                <span>📅 วันหยุดถัดไป</span>
+                <span class="font-semibold text-amber-200" id="landing-next-holiday">วันสิ้นปี</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature Showcase Cards -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 -mt-8 relative z-10 pb-12">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-md p-5 space-y-2 hover:-translate-y-0.5 transition">
+          <div class="w-11 h-11 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-xl">⏱️</div>
+          <h3 class="font-bold text-slate-900">ลงเวลาอัจฉริยะ 3 โหมด</h3>
+          <p class="text-xs text-slate-500 leading-relaxed">รองรับ On-site, WFH และ Off-site พร้อมบังคับ Selfie, GPS และตรวจ Wi-Fi IP โรงเรียนได้ตามการตั้งค่า</p>
+        </div>
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-md p-5 space-y-2 hover:-translate-y-0.5 transition">
+          <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl">🛡️</div>
+          <h3 class="font-bold text-slate-900">กฎเวลาที่ยืดหยุ่น</h3>
+          <p class="text-xs text-slate-500 leading-relaxed">ตั้งเวลามาสายและห้ามออกก่อนเวลา เปิด–ปิดการบังคับได้ทันทีในหน้าผู้ดูแลระบบ</p>
+        </div>
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-md p-5 space-y-2 hover:-translate-y-0.5 transition">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl">📝</div>
+          <h3 class="font-bold text-slate-900">ใบลาออนไลน์เชื่อมรายงาน</h3>
+          <p class="text-xs text-slate-500 leading-relaxed">ครูยื่นคำขอลา หัวหน้าฝ่าย/ผู้บริหารกดอนุมัติ วันที่อนุมัติแล้วไม่ถูกนับเป็นขาดงาน</p>
+        </div>
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-md p-5 space-y-2 hover:-translate-y-0.5 transition">
+          <div class="w-11 h-11 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl">📅</div>
+          <h3 class="font-bold text-slate-900">ปฏิทินวันหยุดบนหน้าแรก</h3>
+          <p class="text-xs text-slate-500 leading-relaxed">แสดงวันหยุดนักขัตฤกษ์และวันหยุดโรงเรียนชัดเจน แอดมินเพิ่ม/แก้ไขได้ที่ /admin/holidays</p>
+        </div>
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-md p-5 space-y-2 hover:-translate-y-0.5 transition">
+          <div class="w-11 h-11 rounded-2xl bg-teal-100 text-teal-600 flex items-center justify-center text-xl">📊</div>
+          <h3 class="font-bold text-slate-900">รายงานส่วนตัว &amp; ทีม</h3>
+          <p class="text-xs text-slate-500 leading-relaxed">ดูประวัติการลงเวลา กรองตามช่วงวันที่ สรุปวันมาทำงาน มาสาย WFH และใบลาที่อนุมัติ</p>
+        </div>
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-md p-5 space-y-2 hover:-translate-y-0.5 transition">
+          <div class="w-11 h-11 rounded-2xl bg-violet-100 text-violet-600 flex items-center justify-center text-xl">🔐</div>
+          <h3 class="font-bold text-slate-900">แยกสิทธิ์ 3 บทบาทชัดเจน</h3>
+          <p class="text-xs text-slate-500 leading-relaxed">ครู/บุคลากร, หัวหน้าฝ่าย (อนุมัติใบลา/ดูรายชื่อ), และผู้ดูแลระบบ เตรียมเชื่อม express-session + MySQL</p>
+        </div>
+      </div>
+
+      <!-- Role Quick Entry -->
+      <div class="mt-8 bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900">เลือกบทบาทเพื่อเข้าทดลองใช้งาน</h2>
+            <p class="text-xs text-slate-500">ในระบบจริงส่วนนี้จะล็อกอินด้วยคุกกี้ <code class="bg-slate-100 px-1.5 py-0.5 rounded">express-session</code></p>
+          </div>
+          <span class="text-xs font-semibold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">คลิกเพื่อเข้าสู่แอป →</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <button type="button" data-enter-role="teacher" class="enter-app-btn text-left rounded-2xl border-2 border-slate-200 hover:border-indigo-500 hover:bg-indigo-50/40 p-5 transition group">
+            <div class="text-2xl mb-2">👩‍🏫</div>
+            <div class="font-bold text-slate-900 group-hover:text-indigo-700">ครู / บุคลากร</div>
+            <p class="text-xs text-slate-500 mt-1">ลงเวลา Check-in/out, ดูรายงานส่วนตัว, ยื่นใบลา และเช็กวันหยุด</p>
+          </button>
+          <button type="button" data-enter-role="head" class="enter-app-btn text-left rounded-2xl border-2 border-slate-200 hover:border-teal-500 hover:bg-teal-50/40 p-5 transition group">
+            <div class="text-2xl mb-2">🧑‍💼</div>
+            <div class="font-bold text-slate-900 group-hover:text-teal-700">หัวหน้าฝ่าย</div>
+            <p class="text-xs text-slate-500 mt-1">ดูแดชบอร์ดทีม, รายการลงเวลา, อนุมัติใบลา, ดูรายชื่อผู้ใช้ (ไม่ลบ/สร้าง)</p>
+          </button>
+          <button type="button" data-enter-role="admin" class="enter-app-btn text-left rounded-2xl border-2 border-slate-200 hover:border-violet-500 hover:bg-violet-50/40 p-5 transition group">
+            <div class="text-2xl mb-2">🛠️</div>
+            <div class="font-bold text-slate-900 group-hover:text-violet-700">ผู้ดูแลระบบ (Admin)</div>
+            <p class="text-xs text-slate-500 mt-1">ตั้งค่าระบบ (โลโก้, Wi-Fi IP, กฎเวลา), จัดการวันหยุด และดูข้อมูลทั้งหมด</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="mt-auto border-t border-slate-200 bg-white py-5 text-center text-xs text-slate-500">
+      WFH nmanook • ต้นแบบหน้าบ้านก่อนเชื่อม React (Vite) + Express + MySQL + express-session
+    </footer>
+  </div>
+
+  <!-- ==================== APP WORKSPACE ==================== -->
+  <div id="app-shell" class="hidden min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-30">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 via-violet-600 to-teal-500 text-white flex items-center justify-center font-extrabold text-lg shadow-sm" id="app-logo">W</div>
+          <div>
+            <h1 class="font-bold text-slate-900 leading-tight" id="app-title">WFH nmanook</h1>
+            <p class="text-xs text-slate-500">ระบบลงเวลา &amp; ใบลาออนไลน์</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" id="btn-back-landing" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">
+            ← หน้า Landing
+          </button>
+          <div class="flex items-center gap-2 bg-slate-100 rounded-xl p-1 text-xs">
+            <span class="px-2 text-slate-500 font-medium hidden sm:inline">บทบาท:</span>
+            <select id="role-select" class="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="teacher">ครู / บุคลากร (สมชาย)</option>
+              <option value="head">หัวหน้าฝ่าย (อ.วิภา)</option>
+              <option value="admin">ผู้ดูแลระบบ (Admin)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="max-w-6xl mx-auto px-4 pb-2.5 flex gap-1.5 overflow-x-auto" id="nav-tabs"></nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 py-6 w-full flex-1">
+      <!-- Tab: Home / Attendance -->
+      <section id="view-home" class="space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Check-in Card -->
+          <div class="lg:col-span-2 bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
+            <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
+              <div>
+                <p class="text-sm text-slate-500" id="today-date">-</p>
+                <p class="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-teal-600 tracking-tight tabular-nums mt-0.5" id="live-clock">--:--:--</p>
+              </div>
+              <div id="today-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">
+                ยังไม่ลงเวลาเข้า
+              </div>
+            </div>
+
+            <!-- Work Mode Selection -->
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-2">เลือกโหมดการทำงาน</label>
+              <div class="grid grid-cols-3 gap-2.5" id="mode-selector">
+                <button type="button" data-mode="onsite" class="mode-btn rounded-2xl border-2 p-3 text-center transition">
+                  <div class="text-2xl mb-0.5">🏫</div>
+                  <div class="text-xs sm:text-sm font-semibold">ในสถานที่</div>
+                  <div class="text-[11px] text-slate-500 hidden sm:block">On-site</div>
+                </button>
+                <button type="button" data-mode="wfh" class="mode-btn rounded-2xl border-2 p-3 text-center transition">
+                  <div class="text-2xl mb-0.5">🏠</div>
+                  <div class="text-xs sm:text-sm font-semibold">ที่บ้าน</div>
+                  <div class="text-[11px] text-slate-500 hidden sm:block">Work from Home</div>
+                </button>
+                <button type="button" data-mode="offsite" class="mode-btn rounded-2xl border-2 p-3 text-center transition">
+                  <div class="text-2xl mb-0.5">📍</div>
+                  <div class="text-xs sm:text-sm font-semibold">นอกสถานที่</div>
+                  <div class="text-[11px] text-slate-500 hidden sm:block">Off-site</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Verification Status (Selfie / GPS / Wi-Fi IP) -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div class="rounded-2xl border border-slate-200 p-3 bg-slate-50 flex flex-col justify-between gap-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-semibold text-slate-700">📸 รูป Selfie</span>
+                  <span id="req-selfie-tag" class="px-1.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 font-medium">บังคับ</span>
+                </div>
+                <label class="cursor-pointer inline-flex items-center justify-center gap-1 rounded-xl bg-white border border-slate-300 px-2 py-1.5 font-medium hover:bg-slate-100">
+                  <span id="selfie-status">เลือกรูป / ถ่ายภาพ</span>
+                  <input type="file" id="selfie-input" accept="image/*" capture="user" class="hidden" />
+                </label>
+                <img id="selfie-preview" class="hidden w-full h-20 object-cover rounded-xl border border-slate-200" alt="Selfie preview" />
+              </div>
+
+              <div class="rounded-2xl border border-slate-200 p-3 bg-slate-50 flex flex-col justify-between gap-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-semibold text-slate-700">🛰️ พิกัด GPS</span>
+                  <span id="req-gps-tag" class="px-1.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 font-medium">บังคับ</span>
+                </div>
+                <p id="gps-text" class="text-slate-600 truncate">13.7462, 100.5347 (จำลอง)</p>
+                <button type="button" id="btn-gps" class="rounded-xl bg-white border border-slate-300 px-2 py-1.5 font-medium hover:bg-slate-100">อัปเดตพิกัด</button>
+              </div>
+
+              <div class="rounded-2xl border border-slate-200 p-3 bg-slate-50 flex flex-col justify-between gap-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-semibold text-slate-700">📶 Wi-Fi IP</span>
+                  <span id="req-ip-tag" class="px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-600 font-medium">เฉพาะในสถานที่</span>
+                </div>
+                <p id="ip-text" class="text-slate-600 font-mono">192.168.1.42</p>
+                <button type="button" id="btn-toggle-ip" class="rounded-xl bg-white border border-slate-300 px-2 py-1.5 font-medium hover:bg-slate-100">จำลองสลับเน็ต</button>
+              </div>
+            </div>
+
+            <!-- Active Time Rules Summary -->
+            <div id="rules-banner" class="rounded-2xl bg-gradient-to-r from-indigo-50 to-violet-50 border border-indigo-100 px-4 py-2.5 text-xs text-indigo-800 flex flex-wrap gap-x-4 gap-y-1"></div>
+
+            <!-- Action Buttons -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <button type="button" id="btn-checkin" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 active:scale-[0.99] text-white font-bold shadow-md transition">
+                ✅ ลงเวลาเข้างาน (Check-in)
+              </button>
+              <button type="button" id="btn-checkout" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-500 hover:to-emerald-500 active:scale-[0.99] text-white font-bold shadow-md transition">
+                🏁 ลงเวลาออกงาน (Check-out)
+              </button>
+            </div>
+            <p id="today-log-detail" class="text-xs text-slate-500 text-center"></p>
+          </div>
+
+          <!-- Holidays Sidebar Card -->
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-bold text-slate-900">📅 ปฏิทินวันหยุด</h2>
+              <span class="text-xs text-slate-500">นักขัตฤกษ์ &amp; โรงเรียน</span>
+            </div>
+            <div id="home-holidays-list" class="space-y-2.5 max-h-80 overflow-y-auto pr-1"></div>
+            <button type="button" id="btn-goto-holidays" class="hidden w-full py-2.5 rounded-xl border border-indigo-200 text-indigo-700 text-xs font-semibold hover:bg-indigo-50">
+              จัดการวันหยุด (/admin/holidays)
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab: Personal Report -->
+      <section id="view-report" class="hidden space-y-5">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="report-kpis"></div>
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="font-bold text-slate-900">ประวัติการลงเวลาของฉัน</h2>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <input type="date" id="filter-start" class="border border-slate-200 rounded-xl px-2.5 py-1.5" />
+              <span class="text-slate-400">ถึง</span>
+              <input type="date" id="filter-end" class="border border-slate-200 rounded-xl px-2.5 py-1.5" />
+              <button type="button" id="btn-clear-filter" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-medium">ล้างค่า</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="text-xs text-slate-500 bg-slate-50 border-b border-slate-200">
+                <tr>
+                  <th class="px-3 py-2.5">วันที่</th>
+                  <th class="px-3 py-2.5">โหมด</th>
+                  <th class="px-3 py-2.5">เข้างาน</th>
+                  <th class="px-3 py-2.5">ออกงาน</th>
+                  <th class="px-3 py-2.5">สถานะ</th>
+                </tr>
+              </thead>
+              <tbody id="report-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab: Leave Requests -->
+      <section id="view-leave" class="hidden space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 space-y-4">
+            <h2 class="font-bold text-slate-900">📝 ยื่นใบลาใหม่</h2>
+            <form id="leave-form" class="space-y-3 text-sm">
+              <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1">ประเภทการลา</label>
+                <select id="leave-type" class="w-full border border-slate-200 rounded-xl px-3 py-2">
+                  <option value="ลาป่วย">ลาป่วย</option>
+                  <option value="ลากิจ">ลากิจ</option>
+                  <option value="ลาพักผ่อน">ลาพักผ่อน</option>
+                </select>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-xs font-medium text-slate-600 mb-1">วันที่เริ่มลา</label>
+                  <input type="date" id="leave-start" required class="w-full border border-slate-200 rounded-xl px-2.5 py-2 text-xs" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-600 mb-1">ถึงวันที่</label>
+                  <input type="date" id="leave-end" required class="w-full border border-slate-200 rounded-xl px-2.5 py-2 text-xs" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1">เหตุผล</label>
+                <textarea id="leave-reason" rows="2" required placeholder="ระบุเหตุผลการลา..." class="w-full border border-slate-200 rounded-xl px-3 py-2"></textarea>
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-semibold">ส่งคำขอลา</button>
+            </form>
+          </div>
+
+          <div class="lg:col-span-2 bg-white rounded-3xl border border-slate-200 shadow-sm p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-bold text-slate-900">รายการใบลา</h2>
+              <span id="leave-role-hint" class="text-xs text-slate-500"></span>
+            </div>
+            <div id="leave-list" class="space-y-3"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab: Dashboard (Head / Admin) -->
+      <section id="view-dashboard" class="hidden space-y-5">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="dash-kpis"></div>
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-bold text-slate-900">รายการลงเวลาทั้งหมดในทีม</h2>
+            <span class="text-xs text-slate-500" id="dash-scope-note"></span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="text-xs text-slate-500 bg-slate-50 border-b border-slate-200">
+                <tr>
+                  <th class="px-3 py-2.5">ชื่อ–สกุล</th>
+                  <th class="px-3 py-2.5">ฝ่าย</th>
+                  <th class="px-3 py-2.5">วันที่</th>
+                  <th class="px-3 py-2.5">โหมด</th>
+                  <th class="px-3 py-2.5">เข้า / ออก</th>
+                  <th class="px-3 py-2.5">สถานะ</th>
+                </tr>
+              </thead>
+              <tbody id="dash-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab: Users & Admin Settings -->
+      <section id="view-admin" class="hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- System Settings -->
+          <div id="admin-settings-card" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 space-y-4">
+            <h2 class="font-bold text-slate-900">⚙️ ตั้งค่าระบบ (ผู้ดูแลระบบ)</h2>
+            <div class="space-y-3 text-sm">
+              <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1">ชื่อแอป / โรงเรียน</label>
+                <input type="text" id="set-app-title" class="w-full border border-slate-200 rounded-xl px-3 py-2" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-slate-600 mb-1">เวลามาสาย (หลังเวลานี้)</label>
+                  <input type="time" id="set-late-time" class="w-full border border-slate-200 rounded-xl px-3 py-2" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-600 mb-1">เวลาออกงานขั้นต่ำ</label>
+                  <input type="time" id="set-checkout-time" class="w-full border border-slate-200 rounded-xl px-3 py-2" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1">Wi-Fi IP Prefix โรงเรียน</label>
+                <input type="text" id="set-wifi-prefix" placeholder="เช่น 192.168.1." class="w-full border border-slate-200 rounded-xl px-3 py-2 font-mono text-xs" />
+              </div>
+              <div class="space-y-2 pt-1 text-xs">
+                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="set-enforce-late" class="rounded text-indigo-600" /> บังคับตรวจเวลามาสาย</label>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="set-enforce-early" class="rounded text-indigo-600" /> ห้ามลงเวลาออกก่อนเวลาที่กำหนด</label>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="set-req-selfie" class="rounded text-indigo-600" /> บังคับถ่ายรูป Selfie เมื่อลงเวลา</label>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="set-req-gps" class="rounded text-indigo-600" /> บังคับดึงพิกัด GPS เมื่อลงเวลา</label>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="set-req-ip" class="rounded text-indigo-600" /> ตรวจ IP Wi-Fi โรงเรียนเมื่อเลือก "ในสถานที่"</label>
+              </div>
+              <button type="button" id="btn-save-settings" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-semibold">บันทึกการตั้งค่า</button>
+            </div>
+          </div>
+
+          <!-- Holidays Manager (/admin/holidays) -->
+          <div id="admin-holidays-card" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 space-y-4">
+            <h2 class="font-bold text-slate-900">📅 จัดการวันหยุด <span class="text-xs font-normal text-slate-500">(/admin/holidays)</span></h2>
+            <form id="holiday-form" class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+              <input type="date" id="hol-date" required class="border border-slate-200 rounded-xl px-2.5 py-2" />
+              <input type="text" id="hol-name" required placeholder="ชื่อวันหยุด" class="border border-slate-200 rounded-xl px-2.5 py-2" />
+              <select id="hol-type" class="border border-slate-200 rounded-xl px-2.5 py-2">
+                <option value="นักขัตฤกษ์">นักขัตฤกษ์</option>
+                <option value="โรงเรียน">วันหยุดโรงเรียน</option>
+              </select>
+              <button type="submit" class="sm:col-span-3 py-2 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-500 hover:to-emerald-500 text-white font-semibold">เพิ่มวันหยุด</button>
+            </form>
+            <div id="admin-holidays-list" class="space-y-2 max-h-60 overflow-y-auto"></div>
+          </div>
+        </div>
+
+        <!-- Users List -->
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-bold text-slate-900">👥 รายชื่อผู้ใช้งาน</h2>
+            <span id="users-mode-note" class="text-xs text-slate-500"></span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="text-xs text-slate-500 bg-slate-50 border-b border-slate-200">
+                <tr>
+                  <th class="px-3 py-2">ชื่อ–สกุล</th>
+                  <th class="px-3 py-2">ฝ่าย</th>
+                  <th class="px-3 py-2">บทบาท</th>
+                  <th class="px-3 py-2 text-right">จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="users-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // ---------- 1. State (ข้อมูลหลักของแอป จำลองแทนฐานข้อมูล MySQL) ----------
+    const todayStr = new Date().toISOString().slice(0, 10);
+    const defaultState = {
+      viewMode: 'landing', // 'landing' | 'app'
+      role: 'teacher',
+      activeTab: 'home',
+      selectedMode: 'wfh',
+      simulatedIp: '192.168.1.42',
+      hasSelfie: false,
+      gps: '13.7462, 100.5347 (จำลอง)',
+      settings: {
+        appTitle: 'WFH nmanook',
+        lateTime: '08:30',
+        checkoutTime: '16:30',
+        wifiPrefix: '192.168.1.',
+        enforceLate: true,
+        enforceEarly: true,
+        reqSelfie: true,
+        reqGps: true,
+        reqIp: true
+      },
+      users: [
+        { id: 1, name: 'สมชาย ใจดี', dept: 'วิชาการ', role: 'ครู/บุคลากร' },
+        { id: 2, name: 'อ.วิภา สุขสันต์', dept: 'วิชาการ', role: 'หัวหน้าฝ่าย' },
+        { id: 3, name: 'กมล รักเรียน', dept: 'เทคโนโลยี', role: 'ครู/บุคลากร' },
+        { id: 4, name: 'Admin โรงเรียน', dept: 'บริหาร', role: 'ผู้ดูแลระบบ' }
+      ],
+      holidays: [
+        { id: 1, date: '2026-12-31', name: 'วันสิ้นปี', type: 'นักขัตฤกษ์' },
+        { id: 2, date: '2027-01-01', name: 'วันขึ้นปีใหม่', type: 'นักขัตฤกษ์' },
+        { id: 3, date: '2027-01-16', name: 'วันครู (หยุดพิเศษ)', type: 'โรงเรียน' }
+      ],
+      attendance: [
+        { id: 101, userId: 1, name: 'สมชาย ใจดี', dept: 'วิชาการ', date: '2026-12-24', mode: 'onsite', checkIn: '08:15', checkOut: '16:40', status: 'ปกติ' },
+        { id: 102, userId: 1, name: 'สมชาย ใจดี', dept: 'วิชาการ', date: '2026-12-25', mode: 'wfh', checkIn: '08:42', checkOut: '17:05', status: 'มาสาย' },
+        { id: 103, userId: 3, name: 'กมล รักเรียน', dept: 'เทคโนโลยี', date: todayStr, mode: 'onsite', checkIn: '08:10', checkOut: '-', status: 'ปกติ' }
+      ],
+      leaves: [
+        { id: 201, userId: 1, name: 'สมชาย ใจดี', type: 'ลากิจ', start: '2026-12-23', end: '2026-12-23', reason: 'ติดธุระครอบครัว', status: 'อนุมัติแล้ว' },
+        { id: 202, userId: 3, name: 'กมล รักเรียน', type: 'ลาป่วย', start: '2026-12-28', end: '2026-12-28', reason: 'พบแพทย์ตามนัด', status: 'รออนุมัติ' }
+      ]
+    };
+
+    let state = loadState();
+    function loadState() {
+      try {
+        const raw = localStorage.getItem('wfh_nmanook_v2');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return { ...defaultState, ...parsed, settings: { ...defaultState.settings, ...(parsed.settings || {}) } };
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(defaultState));
+    }
+    function saveState() {
+      try { localStorage.setItem('wfh_nmanook_v2', JSON.stringify(state)); } catch (e) {}
+    }
+
+    // ---------- 2. Helpers ----------
+    const modeLabel = { onsite: '🏫 ในสถานที่', wfh: '🏠 ที่บ้าน (WFH)', offsite: '📍 นอกสถานที่' };
+    let toastTimer = null;
+    function showToast(msg, type = 'info') {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = 'fixed top-4 right-4 z-50 max-w-sm rounded-2xl px-4 py-3 shadow-xl text-sm font-medium ' +
+        (type === 'error' ? 'bg-rose-600 text-white' : type === 'success' ? 'bg-emerald-600 text-white' : 'bg-slate-900 text-white');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function timeToMinutes(hhmm) {
+      const [h, m] = hhmm.split(':').map(Number);
+      return h * 60 + m;
+    }
+    function nowHHMM() {
+      const d = new Date();
+      return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    }
+    function formatThaiDate(dateStr) {
+      const d = new Date(dateStr + 'T00:00:00');
+      return d.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    // ---------- 3. Render Functions ----------
+    function renderAll() {
+      const isLanding = state.viewMode === 'landing';
+      document.getElementById('landing-page').classList.toggle('hidden', !isLanding);
+      document.getElementById('app-shell').classList.toggle('hidden', isLanding);
+
+      document.getElementById('landing-brand').textContent = state.settings.appTitle;
+      document.getElementById('app-title').textContent = state.settings.appTitle;
+      document.getElementById('app-logo').textContent = (state.settings.appTitle.trim()[0] || 'W').toUpperCase();
+      document.getElementById('role-select').value = state.role;
+
+      const nextHol = [...state.holidays].sort((a, b) => a.date.localeCompare(b.date)).find(h => h.date >= todayStr) || state.holidays[0];
+      document.getElementById('landing-next-holiday').textContent = nextHol ? `${nextHol.name} (${formatThaiDate(nextHol.date)})` : '-';
+
+      renderNav();
+      renderHome();
+      renderReport();
+      renderLeaves();
+      renderDashboard();
+      renderAdmin();
+      showActiveTab();
+    }
+
+    function renderNav() {
+      const tabs = [
+        { id: 'home', label: '⏱️ ลงเวลา' },
+        { id: 'report', label: '📊 รายงานส่วนตัว' },
+        { id: 'leave', label: '📝 ใบลา' }
+      ];
+      if (state.role === 'head' || state.role === 'admin') {
+        tabs.push({ id: 'dashboard', label: '📈 แดชบอร์ดทีม' });
+        tabs.push({ id: 'admin', label: state.role === 'admin' ? '⚙️ ตั้งค่า & ผู้ใช้' : '👥 รายชื่อผู้ใช้' });
+      }
+      if (!tabs.some(t => t.id === state.activeTab)) state.activeTab = 'home';
+
+      const nav = document.getElementById('nav-tabs');
+      nav.innerHTML = tabs.map(t =>
+        `<button type="button" data-tab="${t.id}" class="nav-btn whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition ${state.activeTab === t.id ? 'tab-active' : 'tab-inactive'}">${t.label}</button>`
+      ).join('');
+      nav.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeTab = btn.dataset.tab;
+          saveState();
+          renderNav();
+          showActiveTab();
+        });
+      });
+    }
+
+    function showActiveTab() {
+      ['home', 'report', 'leave', 'dashboard', 'admin'].forEach(id => {
+        const el = document.getElementById('view-' + id);
+        if (el) el.classList.toggle('hidden', id !== state.activeTab);
+      });
+    }
+
+    function renderHome() {
+      const s = state.settings;
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        const active = btn.dataset.mode === state.selectedMode;
+        btn.className = 'mode-btn rounded-2xl border-2 p-3 text-center transition ' +
+          (active ? 'border-indigo-600 bg-gradient-to-br from-indigo-50 to-violet-50 text-indigo-800 shadow-sm' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50');
+      });
+
+      document.getElementById('req-selfie-tag').textContent = s.reqSelfie ? 'บังคับ' : 'ไม่บังคับ';
+      document.getElementById('req-gps-tag').textContent = s.reqGps ? 'บังคับ' : 'ไม่บังคับ';
+      document.getElementById('req-ip-tag').textContent = (s.reqIp && state.selectedMode === 'onsite') ? 'บังคับ IP รร.' : 'ไม่บังคับ';
+      document.getElementById('gps-text').textContent = state.gps;
+      document.getElementById('ip-text').textContent = state.simulatedIp;
+
+      const rules = [];
+      rules.push(s.enforceLate ? `มาสายหลัง ${s.lateTime} น.` : 'ปิดตรวจเวลามาสาย');
+      rules.push(s.enforceEarly ? `ห้ามออกก่อน ${s.checkoutTime} น.` : 'ปิดห้ามออกก่อนเวลา');
+      rules.push(`Wi-Fi รร.: ${s.wifiPrefix}*`);
+      document.getElementById('rules-banner').innerHTML = rules.map(r => `<span>• ${r}</span>`).join('');
+
+      const todayRec = state.attendance.find(a => a.userId === 1 && a.date === todayStr);
+      const badge = document.getElementById('today-status-badge');
+      const detail = document.getElementById('today-log-detail');
+      if (!todayRec) {
+        badge.textContent = 'ยังไม่ลงเวลาเข้า';
+        badge.className = 'inline-flex items-center px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600';
+        detail.textContent = '';
+      } else if (todayRec.checkOut === '-') {
+        badge.textContent = `เข้างานแล้ว (${todayRec.status})`;
+        badge.className = 'inline-flex items-center px-3 py-1.5 rounded-full text-xs font-semibold ' +
+          (todayRec.status === 'มาสาย' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800');
+        detail.textContent = `เข้างาน ${todayRec.checkIn} น. (${modeLabel[todayRec.mode]}) — ยังไม่ลงเวลาออก`;
+      } else {
+        badge.textContent = 'ลงเวลาครบแล้ว';
+        badge.className = 'inline-flex items-center px-3 py-1.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800';
+        detail.textContent = `เข้า ${todayRec.checkIn} น. • ออก ${todayRec.checkOut} น. (${modeLabel[todayRec.mode]} • ${todayRec.status})`;
+      }
+
+      const holList = document.getElementById('home-holidays-list');
+      const sortedHols = [...state.holidays].sort((a, b) => a.date.localeCompare(b.date));
+      holList.innerHTML = sortedHols.map(h => `
+        <div class="rounded-2xl border border-slate-100 bg-slate-50 px-3 py-2.5 flex items-center justify-between gap-2">
+          <div>
+            <p class="text-sm font-semibold text-slate-800">${h.name}</p>
+            <p class="text-xs text-slate-500">${formatThaiDate(h.date)}</p>
+          </div>
+          <span class="text-[11px] font-medium px-2 py-0.5 rounded-full ${h.type === 'นักขัตฤกษ์' ? 'bg-rose-100 text-rose-700' : 'bg-sky-100 text-sky-700'}">${h.type}</span>
+        </div>
+      `).join('') || '<p class="text-xs text-slate-400">ยังไม่มีวันหยุด</p>';
+
+      document.getElementById('btn-goto-holidays').classList.toggle('hidden', state.role !== 'admin');
+    }
+
+    function renderReport() {
+      const start = document.getElementById('filter-start').value;
+      const end = document.getElementById('filter-end').value;
+      const myRecords = state.attendance
+        .filter(a => a.userId === 1)
+        .filter(a => (!start || a.date >= start) && (!end || a.date <= end))
+        .sort((a, b) => b.date.localeCompare(a.date));
+
+      const approvedLeaves = state.leaves.filter(l => l.userId === 1 && l.status === 'อนุมัติแล้ว').length;
+      const workDays = myRecords.length;
+      const lateDays = myRecords.filter(r => r.status === 'มาสาย').length;
+      const wfhDays = myRecords.filter(r => r.mode === 'wfh').length;
+
+      document.getElementById('report-kpis').innerHTML = [
+        ['วันมาทำงาน', workDays, 'text-indigo-700 bg-indigo-50'],
+        ['มาสาย', lateDays, 'text-amber-700 bg-amber-50'],
+        ['วัน WFH', wfhDays, 'text-teal-700 bg-teal-50'],
+        ['ใบลาที่อนุมัติ', approvedLeaves, 'text-emerald-700 bg-emerald-50']
+      ].map(([k, v, cls]) => `
+        <div class="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm">
+          <p class="text-xs text-slate-500">${k}</p>
+          <p class="text-2xl font-extrabold mt-1 px-2.5 py-0.5 inline-block rounded-xl ${cls}">${v}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('report-tbody').innerHTML = myRecords.map(r => `
+        <tr>
+          <td class="px-3 py-2.5 whitespace-nowrap">${formatThaiDate(r.date)}</td>
+          <td class="px-3 py-2.5 whitespace-nowrap">${modeLabel[r.mode]}</td>
+          <td class="px-3 py-2.5 tabular-nums">${r.checkIn}</td>
+          <td class="px-3 py-2.5 tabular-nums">${r.checkOut}</td>
+          <td class="px-3 py-2.5"><span class="px-2 py-0.5 rounded-full text-xs font-semibold ${r.status === 'มาสาย' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">${r.status}</span></td>
+        </tr>
+      `).join('') || '<tr><td colspan="5" class="px-3 py-6 text-center text-slate-400">ไม่พบข้อมูลในช่วงวันที่เลือก</td></tr>';
+    }
+
+    function renderLeaves() {
+      const canApprove = state.role === 'head' || state.role === 'admin';
+      document.getElementById('leave-role-hint').textContent = canApprove ? 'สิทธิ์หัวหน้าฝ่าย/แอดมิน: อนุมัติได้' : 'มุมมองครู: ดูสถานะคำขอ';
+
+      const list = document.getElementById('leave-list');
+      const items = [...state.leaves].sort((a, b) => b.id - a.id);
+      list.innerHTML = items.map(l => {
+        const badgeCls = l.status === 'อนุมัติแล้ว' ? 'bg-emerald-100 text-emerald-700' :
+          l.status === 'ไม่อนุมัติ' ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800';
+        const actions = (canApprove && l.status === 'รออนุมัติ') ? `
+          <div class="flex gap-2 mt-2">
+            <button type="button" data-leave-id="${l.id}" data-act="approve" class="leave-act px-3 py-1 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700">อนุมัติ</button>
+            <button type="button" data-leave-id="${l.id}" data-act="reject" class="leave-act px-3 py-1 rounded-xl bg-rose-100 text-rose-700 text-xs font-semibold hover:bg-rose-200">ไม่อนุมัติ</button>
+          </div>` : '';
+        return `
+          <div class="rounded-2xl border border-slate-200 p-3.5 bg-slate-50/60">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-semibold text-sm text-slate-900">${l.name} • <span class="text-indigo-600">${l.type}</span></div>
+              <span class="px-2 py-0.5 rounded-full text-xs font-semibold ${badgeCls}">${l.status}</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">${formatThaiDate(l.start)} – ${formatThaiDate(l.end)} • เหตุผล: ${l.reason}</p>
+            ${actions}
+          </div>`;
+      }).join('');
+
+      list.querySelectorAll('.leave-act').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = state.leaves.find(x => x.id === Number(btn.dataset.leaveId));
+          if (!item) return;
+          item.status = btn.dataset.act === 'approve' ? 'อนุมัติแล้ว' : 'ไม่อนุมัติ';
+          saveState();
+          renderLeaves();
+          renderReport();
+          renderDashboard();
+          showToast(`อัปเดตใบลาเป็น "${item.status}" แล้ว`, 'success');
+        });
+      });
+    }
+
+    function renderDashboard() {
+      const todayRecs = state.attendance.filter(a => a.date === todayStr);
+      const pendingLeaves = state.leaves.filter(l => l.status === 'รออนุมัติ').length;
+      const wfhToday = todayRecs.filter(a => a.mode === 'wfh').length;
+      const lateToday = todayRecs.filter(a => a.status === 'มาสาย').length;
+
+      document.getElementById('dash-kpis').innerHTML = [
+        ['ลงเวลาวันนี้', todayRecs.length, 'text-indigo-700 bg-indigo-50'],
+        ['WFH วันนี้', wfhToday, 'text-teal-700 bg-teal-50'],
+        ['มาสายวันนี้', lateToday, 'text-amber-700 bg-amber-50'],
+        ['ใบลารออนุมัติ', pendingLeaves, 'text-rose-700 bg-rose-50']
+      ].map(([k, v, cls]) => `
+        <div class="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm">
+          <p class="text-xs text-slate-500">${k}</p>
+          <p class="text-2xl font-extrabold mt-1 px-2.5 py-0.5 inline-block rounded-xl ${cls}">${v}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('dash-scope-note').textContent = state.role === 'admin' ? 'มุมมองผู้ดูแลระบบ (ทั้งหมด)' : 'มุมมองหัวหน้าฝ่าย';
+      const sorted = [...state.attendance].sort((a, b) => b.date.localeCompare(a.date));
+      document.getElementById('dash-tbody').innerHTML = sorted.map(r => `
+        <tr>
+          <td class="px-3 py-2.5 font-medium">${r.name}</td>
+          <td class="px-3 py-2.5 text-slate-500">${r.dept}</td>
+          <td class="px-3 py-2.5 whitespace-nowrap">${formatThaiDate(r.date)}</td>
+          <td class="px-3 py-2.5 whitespace-nowrap">${modeLabel[r.mode]}</td>
+          <td class="px-3 py-2.5 tabular-nums">${r.checkIn} / ${r.checkOut}</td>
+          <td class="px-3 py-2.5"><span class="px-2 py-0.5 rounded-full text-xs font-semibold ${r.status === 'มาสาย' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">${r.status}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    function renderAdmin() {
+      const isAdmin = state.role === 'admin';
+      document.getElementById('admin-settings-card').classList.toggle('hidden', !isAdmin);
+      document.getElementById('admin-holidays-card').classList.toggle('hidden', !isAdmin);
+      document.getElementById('users-mode-note').textContent = isAdmin ? 'ผู้ดูแลระบบ: จัดการข้อมูลได้' : 'หัวหน้าฝ่าย: ดูรายชื่อได้อย่างเดียว (ไม่สร้าง–ลบผู้ใช้)';
+
+      if (isAdmin) {
+        const s = state.settings;
+        document.getElementById('set-app-title').value = s.appTitle;
+        document.getElementById('set-late-time').value = s.lateTime;
+        document.getElementById('set-checkout-time').value = s.checkoutTime;
+        document.getElementById('set-wifi-prefix').value = s.wifiPrefix;
+        document.getElementById('set-enforce-late').checked = s.enforceLate;
+        document.getElementById('set-enforce-early').checked = s.enforceEarly;
+        document.getElementById('set-req-selfie').checked = s.reqSelfie;
+        document.getElementById('set-req-gps').checked = s.reqGps;
+        document.getElementById('set-req-ip').checked = s.reqIp;
+
+        const hList = document.getElementById('admin-holidays-list');
+        hList.innerHTML = [...state.holidays].sort((a, b) => a.date.localeCompare(b.date)).map(h => `
+          <div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
+            <span><strong>${formatThaiDate(h.date)}</strong> • ${h.name} (${h.type})</span>
+            <button type="button" data-hol-id="${h.id}" class="del-hol text-rose-600 hover:underline font-semibold">ลบ</button>
+          </div>
+        `).join('');
+        hList.querySelectorAll('.del-hol').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.holidays = state.holidays.filter(h => h.id !== Number(btn.dataset.holId));
+            saveState();
+            renderHome();
+            renderAdmin();
+            showToast('ลบวันหยุดแล้ว');
+          });
+        });
+      }
+
+      document.getElementById('users-tbody').innerHTML = state.users.map(u => `
+        <tr>
+          <td class="px-3 py-2 font-medium">${u.name}</td>
+          <td class="px-3 py-2 text-slate-500">${u.dept}</td>
+          <td class="px-3 py-2"><span class="px-2 py-0.5 rounded-full text-xs bg-slate-100 text-slate-700">${u.role}</span></td>
+          <td class="px-3 py-2 text-right text-xs text-slate-400">${isAdmin ? 'เชื่อม API CRUD ใน Step 2–3' : 'ดูอย่างเดียว'}</td>
+        </tr>
+      `).join('');
+    }
+
+    // ---------- 4. Events ----------
+    document.querySelectorAll('.enter-app-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.role = btn.dataset.enterRole || 'teacher';
+        state.viewMode = 'app';
+        state.activeTab = state.role === 'admin' ? 'dashboard' : 'home';
+        saveState();
+        renderAll();
+      });
+    });
+
+    document.getElementById('btn-back-landing').addEventListener('click', () => {
+      state.viewMode = 'landing';
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById('role-select').addEventListener('change', (e) => {
+      state.role = e.target.value;
+      saveState();
+      renderAll();
+      showToast('สลับบทบาทเรียบร้อย (จำลอง express-session)');
+    });
+
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.selectedMode = btn.dataset.mode;
+        saveState();
+        renderHome();
+      });
+    });
+
+    document.getElementById('selfie-input').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      state.hasSelfie = true;
+      document.getElementById('selfie-status').textContent = 'แนบภาพแล้ว ✓';
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = document.getElementById('selfie-preview');
+        img.src = reader.result;
+        img.classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('btn-gps').addEventListener('click', () => {
+      if (!navigator.geolocation) {
+        state.gps = '13.7462, 100.5347 (เบราว์เซอร์ไม่รองรับ)';
+        renderHome();
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          state.gps = `${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)}`;
+          renderHome();
+          showToast('อัปเดตพิกัด GPS แล้ว', 'success');
+        },
+        () => {
+          state.gps = '13.7462, 100.5347 (จำลอง)';
+          renderHome();
+          showToast('ใช้พิกัดจำลอง (ไม่ได้เปิดสิทธิ์ GPS)');
+        }
+      );
+    });
+
+    document.getElementById('btn-toggle-ip').addEventListener('click', () => {
+      state.simulatedIp = state.simulatedIp.startsWith(state.settings.wifiPrefix) ? '171.96.224.18' : state.settings.wifiPrefix + '42';
+      renderHome();
+    });
+
+    document.getElementById('btn-checkin').addEventListener('click', () => {
+      const s = state.settings;
+      const existing = state.attendance.find(a => a.userId === 1 && a.date === todayStr);
+      if (existing) return showToast('วันนี้คุณลงเวลาเข้างานไปแล้วครับ', 'error');
+      if (s.reqSelfie && !state.hasSelfie) return showToast('กรุณาแนบ/ถ่ายรูป Selfie ก่อนลงเวลาเข้า', 'error');
+      if (s.reqIp && state.selectedMode === 'onsite' && !state.simulatedIp.startsWith(s.wifiPrefix)) {
+        return showToast(`โหมดในสถานที่ต้องใช้ Wi-Fi โรงเรียน (${s.wifiPrefix}*)`, 'error');
+      }
+
+      const now = nowHHMM();
+      const isLate = s.enforceLate && timeToMinutes(now) > timeToMinutes(s.lateTime);
+      state.attendance.push({
+        id: Date.now(), userId: 1, name: 'สมชาย ใจดี', dept: 'วิชาการ',
+        date: todayStr, mode: state.selectedMode, checkIn: now, checkOut: '-',
+        status: isLate ? 'มาสาย' : 'ปกติ'
+      });
+      saveState();
+      renderHome();
+      renderReport();
+      renderDashboard();
+      showToast(`ลงเวลาเข้างาน ${now} น. (${isLate ? 'มาสาย' : 'ปกติ'}) สำเร็จ!`, 'success');
+    });
+
+    document.getElementById('btn-checkout').addEventListener('click', () => {
+      const s = state.settings;
+      const existing = state.attendance.find(a => a.userId === 1 && a.date === todayStr);
+      if (!existing) return showToast('กรุณาลงเวลาเข้างานก่อนครับ', 'error');
+      if (existing.checkOut !== '-') return showToast('วันนี้คุณลงเวลาออกงานไปแล้วครับ', 'error');
+      const now = nowHHMM();
+      if (s.enforceEarly && timeToMinutes(now) < timeToMinutes(s.checkoutTime)) {
+        return showToast(`ยังลงเวลาออกก่อน ${s.checkoutTime} น. ไม่ได้ (ปิดกฎนี้ได้ที่ตั้งค่าแอดมิน)`, 'error');
+      }
+      existing.checkOut = now;
+      saveState();
+      renderHome();
+      renderReport();
+      renderDashboard();
+      showToast(`ลงเวลาออกงาน ${now} น. สำเร็จ!`, 'success');
+    });
+
+    document.getElementById('btn-goto-holidays').addEventListener('click', () => {
+      state.activeTab = 'admin';
+      saveState();
+      renderNav();
+      showActiveTab();
+    });
+
+    document.getElementById('filter-start').addEventListener('change', renderReport);
+    document.getElementById('filter-end').addEventListener('change', renderReport);
+    document.getElementById('btn-clear-filter').addEventListener('click', () => {
+      document.getElementById('filter-start').value = '';
+      document.getElementById('filter-end').value = '';
+      renderReport();
+    });
+
+    document.getElementById('leave-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.leaves.push({
+        id: Date.now(),
+        userId: 1,
+        name: 'สมชาย ใจดี',
+        type: document.getElementById('leave-type').value,
+        start: document.getElementById('leave-start').value,
+        end: document.getElementById('leave-end').value,
+        reason: document.getElementById('leave-reason').value.trim(),
+        status: 'รออนุมัติ'
+      });
+      e.target.reset();
+      saveState();
+      renderLeaves();
+      renderDashboard();
+      showToast('ยื่นใบลาเรียบร้อยแล้ว (รออนุมัติ)', 'success');
+    });
+
+    document.getElementById('btn-save-settings').addEventListener('click', () => {
+      state.settings = {
+        appTitle: document.getElementById('set-app-title').value.trim() || 'WFH nmanook',
+        lateTime: document.getElementById('set-late-time').value || '08:30',
+        checkoutTime: document.getElementById('set-checkout-time').value || '16:30',
+        wifiPrefix: document.getElementById('set-wifi-prefix').value.trim() || '192.168.1.',
+        enforceLate: document.getElementById('set-enforce-late').checked,
+        enforceEarly: document.getElementById('set-enforce-early').checked,
+        reqSelfie: document.getElementById('set-req-selfie').checked,
+        reqGps: document.getElementById('set-req-gps').checked,
+        reqIp: document.getElementById('set-req-ip').checked
+      };
+      saveState();
+      renderAll();
+      showToast('บันทึกการตั้งค่าระบบเรียบร้อย!', 'success');
+    });
+
+    document.getElementById('holiday-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.holidays.push({
+        id: Date.now(),
+        date: document.getElementById('hol-date').value,
+        name: document.getElementById('hol-name').value.trim(),
+        type: document.getElementById('hol-type').value
+      });
+      e.target.reset();
+      saveState();
+      renderHome();
+      renderAdmin();
+      showToast('เพิ่มวันหยุดเรียบร้อยแล้ว!', 'success');
+    });
+
+    // Live clock (both Landing & App)
+    function updateClock() {
+      const now = new Date();
+      const dateText = now.toLocaleDateString('th-TH', {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+      });
+      const timeText = now.toLocaleTimeString('th-TH', { hour12: false });
+      document.getElementById('today-date').textContent = dateText;
+      document.getElementById('live-clock').textContent = timeText;
+      document.getElementById('landing-date').textContent = dateText;
+      document.getElementById('landing-clock').textContent = timeText;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // Default date inputs
+    document.getElementById('leave-start').value = todayStr;
+    document.getElementById('leave-end').value = todayStr;
+    document.getElementById('hol-date').value = todayStr;
+
+    renderAll();
+  </script>
+</body>
+</html>
